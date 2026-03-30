@@ -20,5 +20,39 @@ export default defineConfig(({mode}) => {
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
     },
+    build: {
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return;
+
+            if (id.includes('/node_modules/three/')) {
+              return 'vendor-three-core';
+            }
+
+            if (id.includes('/node_modules/three-stdlib/')) {
+              return 'vendor-three-stdlib';
+            }
+
+            if (id.includes('/node_modules/@react-three/fiber/')) {
+              return 'vendor-r3f-fiber';
+            }
+
+            if (id.includes('/node_modules/@react-three/drei/')) {
+              return 'vendor-r3f-drei';
+            }
+
+            if (id.includes('/node_modules/gsap/')) {
+              return 'vendor-gsap';
+            }
+
+            if (id.includes('/node_modules/lucide-react/')) {
+              return 'vendor-icons';
+            }
+          },
+        },
+      },
+    },
   };
 });
